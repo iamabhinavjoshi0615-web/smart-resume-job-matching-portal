@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -49,7 +49,7 @@ export function getApiErrorMessage(error, fallback = 'Something went wrong. Plea
     return data.message;
   }
   if (error?.message === 'Network Error') {
-    return 'Cannot reach the server at http://localhost:8080. Make sure the backend is running.';
+    return 'Cannot reach the API server. Make sure the backend is running.';
   }
   return fallback;
 }
