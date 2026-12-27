@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+login and pass.txt
